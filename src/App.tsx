@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function App() {
   const [noClickCount, setNoClickCount] = useState(0);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [hearts] = useState<Array<{ id: number; left: number; delay: number }>>([]);
   const [showEnvelope, setShowEnvelope] = useState(true);
+  const [disagreeClicked, setDisagreeClicked] = useState(false);
+  const [buzzAudio, setBuzzAudio] = useState<HTMLAudioElement | null>(null);
 
   const handleNoClick = () => {
     setNoClickCount(prev => prev + 1);
@@ -18,8 +21,35 @@ function App() {
   };
 
   const handleYesClick = () => {
-    setShowSuccess(true);
+    setShowConfirmModal(true);
+    // Preload buzz sound immediately after user interaction
+    const audio = new Audio('/buzz.mp3');
+    audio.load();
+    setBuzzAudio(audio);
   };
+
+  const handleDisagreeClick = () => {
+    setDisagreeClicked(true);
+    if (buzzAudio) {
+      buzzAudio.currentTime = 0;
+      buzzAudio.play().catch((error) => {
+        console.error('Error playing buzz sound:', error);
+      });
+    }
+    setTimeout(() => setDisagreeClicked(false), 600);
+  };
+
+  // Auto-close modal after 30 seconds and show success
+  useEffect(() => {
+    if (showConfirmModal) {
+      const timer = setTimeout(() => {
+        setShowConfirmModal(false);
+        setShowSuccess(true);
+      }, 30000); // 30 seconds
+
+      return () => clearTimeout(timer);
+    }
+  }, [showConfirmModal]);
 
   const handleEnvelopeClick = () => {
     const audio = new Audio('/romanticBG.mp3');
@@ -75,7 +105,7 @@ function App() {
       )}
 
       {/* Step 2: Show Valentine's question after clicking envelope */}
-      {!showEnvelope && !showSuccess && (
+      {!showEnvelope && !showSuccess && !showConfirmModal && (
         <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
           <div className="content-container">
             
@@ -127,6 +157,40 @@ function App() {
                 The YES button is looking quite nice, isn't it? ✨
               </p>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Confirmation Modal */}
+      {showConfirmModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 p-4">
+          <div className="relative bg-gradient-to-br from-pink-100 to-purple-100 rounded-3xl shadow-2xl p-8 max-w-md w-full animate-bounce-in">
+            {/* Non-working close button */}
+            <button 
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-400 text-2xl cursor-not-allowed opacity-50"
+              onClick={(e) => e.preventDefault()}
+            >
+              ✕
+            </button>
+            
+            <div className="text-center">
+              <div className="text-6xl mb-4">💖</div>
+              <h2 className="text-3xl font-bold text-pink-600 mb-4">
+                You Said YES!
+              </h2>
+              <p className="text-lg text-gray-700 mb-6">
+                By saying "YES," you're agreeing to be my Valentine!
+              </p>
+              
+              <button
+                onClick={handleDisagreeClick}
+                className={`px-6 py-3 bg-gray-300 text-gray-700 rounded-full font-semibold hover:bg-gray-400 transition-colors ${
+                  disagreeClicked ? 'animate-shake' : ''
+                }`}
+              >
+                Disagree
+              </button>
+            </div>
           </div>
         </div>
       )}
