@@ -45,7 +45,7 @@ function App() {
       const timer = setTimeout(() => {
         setShowConfirmModal(false);
         setShowSuccess(true);
-      }, 30000); // 30 seconds
+      }, 10000); // 30 seconds
 
       return () => clearTimeout(timer);
     }
@@ -108,24 +108,26 @@ function App() {
       {!showEnvelope && !showSuccess && !showConfirmModal && (
         <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
           <div className="content-container">
+            <p className="subtext">
+              Sorry for this very late invitation…
+            </p>
+
+            <p className="romantic-line">
+              pero aygka balaka ky kung si Florante naay Laura,<br />ako walay lain IKAW ra
+            </p>
             
             <h1 className="main-heading">
               Will you be my Valentine?
             </h1>
+
             
             <img 
               src="/minions-heart.gif" 
               alt="Minion with heart" 
               className="minion-gif"
             />
-
-            <p className="subtext">
-              Sorry for this very late invitation…
-            </p>
-
-            <p className="romantic-line">
-              But I hope it still makes you smile 🌙
-            </p>
+            
+            
 
             <div className="button-container">
               <button
@@ -176,7 +178,7 @@ function App() {
             <div className="text-center">
               <div className="text-6xl mb-4">💖</div>
               <h2 className="text-3xl font-bold text-pink-600 mb-4">
-                You Said YES!
+                ANA KAG YES!!!
               </h2>
               <p className="text-lg text-gray-700 mb-6">
                 By saying "YES," you're agreeing to be my Valentine!
@@ -200,7 +202,7 @@ function App() {
         <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
           <div className="content-container">
              <h1 className="success-heading">
-              Yay! Thank you for saying yes 💖🌙
+              I love you bebe💖
             </h1>
 
             <img 
@@ -210,7 +212,7 @@ function App() {
             />
             
             <p className="success-message">
-              You just made my night the brightest! ✨
+               abi nkog karot ang makapanindot sakong mata, imo mn diayng kagwapa✨
             </p>
           </div>
 
